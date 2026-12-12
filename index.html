@@ -1,40 +1,47 @@
-<div onclick="show('retrait',this)"><b>⬆</b>Retrait</div>
-<div onclick="show('marche',this)"><b>📊</b>Marché</div>
-<div onclick="show('menu',this)"><b>☰</b>Menu</div>
-</div>
-
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USDT Madagascar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f0f0f;color:#fff;padding-bottom:80px}
+.top{display:flex;justify-content:space-between;padding:16px}
+.logo{font-weight:900;font-size:22px}.logo span{color:#00e676}
+.card{background:#222;margin:0 14px;padding:18px;border-radius:18px}
+.montant{font-size:34px;font-weight:900;margin:6px 0}
+.btns{display:flex;gap:10px;margin:14px}
+.btn{flex:1;padding:12px;border-radius:12px;border:0;font-weight:800}
+.depot{background:#00e676}.retrait{background:#333;color:#fff}
+.box{background:#1c1c1c;margin:14px;padding:14px;border-radius:14px}
+input,select{width:100%;padding:13px;margin:6px 0;background:#111;border:1px solid #333;color:#fff;border-radius:10px;font-size:16px}
+.result{background:#0a2a1a;border:1px solid #00e676;padding:12px;border-radius:10px;text-align:center;font-weight:800;margin-top:8px}
+.coin{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222}
+.green{color:#00e676}.red{color:#ff5252}
+.page{display:none}.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#161616;display:flex;padding:10px 0;border-top:1px solid #222}
+.nav div{flex:1;text-align:center;font-size:11px;color:#888;cursor:pointer}
+.nav div.active{color:#00e676;font-weight:800}
+.nav b{display:block;font-size:20px}
+.action{width:100%;padding:14px;background:#00e676;border:0;border-radius:12px;font-weight:900;font-size:16px;margin-top:10px}
+.wallet{display:flex;gap:8px;flex-wrap:wrap}.wallet button{padding:10px 14px;border-radius:20px;border:1px solid #333;background:#111;color:#fff}
+.wallet button.sel{background:#00e676;color:#000;font-weight:800}
+</style></head><body>
+<div class="top"><div class="logo">USDT <span>MADAGASCAR</span></div><div>🔔 👤</div></div>
+<div id="p-accueil" class="page active">
+<div class="card"><div style="font-size:12px;color:#aaa">SOLDE DISPONIBLE</div><div class="montant"><span id="soldeAr">0</span> <small style="font-size:16px;color:#aaa">Ar</small></div><div style="color:#aaa;font-size:13px"><span id="soldeUsdt">0</span> USDT • 1 USDT = 4.899 MGA</div></div>
+<div class="btns"><button class="btn depot" onclick="show('depot')">⬇ Dépôt</button><button class="btn retrait" onclick="show('retrait')">⬆ Retrait</button></div>
+<div class="box"><h3>💱 Convertisseur USDT → Ar</h3><input type="number" id="calcUsdt" placeholder="Montant USDT ex: 10" oninput="calc()" value="10"><div class="result">≈ <span id="calcAr">48.990</span> Ar</div></div>
+<div class="box"><h3>📈 Marché</h3><div class="coin"><span>🟢 USDT / MGA</span><b>4.899 MGA <span class="green">+2.06%</span></b></div><div class="coin"><span>🔵 USDC / MGA</span><b>4.882 MGA <span class="green">+1.88%</span></b></div><div class="coin"><span>🟠 BTC / MGA</span><b>420.500.000 <span class="red">-0.42%</span></b></div><div class="coin"><span>⚪ ETH / MGA</span><b>14.200.000 <span class="green">+1.10%</span></b></div></div></div>
+<div id="p-depot" class="page"><div class="box"><h3>⬇ Dépôt USDT - Étape 1/4</h3><p style="font-size:13px;color:#aaa">Choisir Wallet</p><div class="wallet"><button class="sel" onclick="sel(this)">Binance</button><button onclick="sel(this)">MEXC</button><button onclick="sel(this)">OKX</button><button onclick="sel(this)">Trust Wallet</button><button onclick="sel(this)">RedotPay</button></div><label>Montant USDT</label><input type="number" id="depotUsdt" placeholder="Ex: 20" oninput="calcDepot()"><div class="result">Vous recevez: <span id="depotAr">0</span> Ar</div><label>Votre adresse USDT (TRC20)</label><input type="text" placeholder="T... adresse wallet-nao"><button class="action" onclick="alert('Demande de Dépôt envoyée !')">Confirmer Dépôt</button></div></div>
+<div id="p-retrait" class="page"><div class="box"><h3>⬆ Retrait - Étape 1/4</h3><p style="font-size:13px;color:#aaa">Choisir Wallet de réception</p><div class="wallet"><button class="sel" onclick="sel(this)">Binance</button><button onclick="sel(this)">MEXC</button><button onclick="sel(this)">OKX</button><button onclick="sel(this)">Trust Wallet</button></div><label>Montant en Ar à retirer</label><input type="number" id="retraitAr" placeholder="Ex: 48990" oninput="calcRetrait()"><div class="result">Vous recevez: <span id="retraitUsdt">0</span> USDT</div><label>Votre adresse USDT (TRC20)</label><input type="text" placeholder="T... adresse pour recevoir USDT"><label>Mobile Money</label><select><option>MVola</option><option>Orange Money</option><option>Airtel Money</option></select><input type="text" placeholder="Numéro Mobile Money 034..."><button class="action" onclick="alert('Demande de Retrait envoyée !')">Confirmer Retrait</button></div></div>
+<div id="p-marche" class="page"><div class="box"><h3>📊 Marché - Crypto / MGA</h3><div class="coin"><span>USDT</span><b>4.899 <span class="green">▲ 2.06%</span></b></div><div class="coin"><span>USDC</span><b>4.882 <span class="green">▲ 1.88%</span></b></div><div class="coin"><span>BTC</span><b>420.500.000 <span class="red">▼ 0.42%</span></b></div><div class="coin"><span>ETH</span><b>14.200.000 <span class="green">▲ 1.10%</span></b></div><div class="coin"><span>SOL</span><b>980.000 <span class="green">▲ 3.20%</span></b></div><div class="coin"><span>TRX</span><b>1.450 <span class="red">▼ 0.80%</span></b></div></div></div>
+<div id="p-menu" class="page"><div class="box"><h3>👤 Menu</h3><div class="coin"><span>🎁 Parrainage</span><span>›</span></div><div class="coin"><span>🎫 Code cadeau</span><span>›</span></div><div class="coin"><span>📜 Transactions</span><span>›</span></div><div class="coin"><span>⚙️ Paramètres</span><span>›</span></div><div class="coin"><span>🛟 Support</span><span>›</span></div></div></div>
+<div class="nav"><div class="active" onclick="show('accueil',this)"><b>🏠</b>Accueil</div><div onclick="show('depot',this)"><b>⬇</b>Dépôt</div><div onclick="show('retrait',this)"><b>⬆</b>Retrait</div><div onclick="show('marche',this)"><b>📊</b>Marché</div><div onclick="show('menu',this)"><b>☰</b>Menu</div></div>
 <script>
-const TAUX = 4899;
-function show(id, el){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('p-'+id).classList.add('active');
-  if(el){
-    document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));
-    el.classList.add('active');
-  }
-  window.scrollTo(0,0);
-}
-function sel(btn, name){
-  let parent = btn.parentElement;
-  parent.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
-  btn.classList.add('sel');
-}
-function calc(){
-  let u = parseFloat(document.getElementById('calcUsdt').value) || 0;
-  let ar = u * TAUX;
-  document.getElementById('calcAr').innerText = ar.toLocaleString('fr-FR');
-  document.getElementById('soldeUsdt').innerText = u;
-  document.getElementById('soldeAr').innerText = ar.toLocaleString('fr-FR');
-}
-function calcDepot(){
-  let u = parseFloat(document.getElementById('depotUsdt').value) || 0;
-  document.getElementById('depotAr').innerText = (u * TAUX).toLocaleString('fr-FR');
-}
-function calcRetrait(){
-  let ar = parseFloat(document.getElementById('retraitAr').value) || 0;
-  document.getElementById('retraitUsdt').innerText = (ar / TAUX).toFixed(2);
-}
+const TAUX=4899;
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+id).classList.add('active');if(el){document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');}window.scrollTo(0,0);}
+function sel(btn){let p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+function calc(){let u=parseFloat(document.getElementById('calcUsdt').value)||0;let ar=u*TAUX;document.getElementById('calcAr').innerText=ar.toLocaleString('fr-FR');document.getElementById('soldeUsdt').innerText=u;document.getElementById('soldeAr').innerText=ar.toLocaleString('fr-FR');}
+function calcDepot(){let u=parseFloat(document.getElementById('depotUsdt').value)||0;document.getElementById('depotAr').innerText=(u*TAUX).toLocaleString('fr-FR');}
+function calcRetrait(){let ar=parseFloat(document.getElementById('retraitAr').value)||0;document.getElementById('retraitUsdt').innerText=(ar/TAUX).toFixed(2);}
 calc();
-</script>
-</body>
-</html>
+</script></body></html>
