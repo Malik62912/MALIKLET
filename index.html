@@ -1,86 +1,38 @@
-<!DOCTYPE html>
-<html lang="mg">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>USDT Madagascar - USDT to Ariary</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0f0d;color:#fff}
-header{padding:18px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;font-size:18px}
-.logo span{color:#00ff88}
-.live{background:#1a2a22;color:#00ff88;padding:6px 12px;border-radius:20px;font-size:12px}
-.hero{padding:20px 16px;text-align:center}
-.hero h1{font-size:28px;line-height:1.2}
-.hero h1 span{color:#00ff88}
-.hero p{color:#aaa;margin-top:10px;font-size:14px}
-.card{background:#141f1a;border:1px solid #1f332a;border-radius:20px;padding:20px;margin:15px}
-label{color:#aaa;font-size:13px}
-input{width:100%;background:#0a0f0d;border:1px solid #2a3f35;color:#fff;padding:15px;border-radius:12px;font-size:20px;font-weight:bold;margin:8px 0;outline:none}
-input:focus{border-color:#00ff88}
-.arrow{text-align:center;font-size:24px;color:#00ff88;margin:5px 0}
-.result{background:#00ff88;color:#000;padding:16px;border-radius:12px;text-align:center}
-.result small{font-size:12px}
-.result b{font-size:24px;display:block}
-.rate{text-align:center;color:#aaa;font-size:13px;margin-top:12px}
-.btn{display:block;background:#00ff88;color:#000;text-align:center;padding:16px;border-radius:25px;text-decoration:none;font-weight:bold;margin:15px;font-size:16px}
-.btn2{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:25px;text-decoration:none;font-weight:bold;margin:0 15px 15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.box{background:#141f1a;padding:16px;border-radius:16px;text-align:center}
-.box b{color:#00ff88;font-size:20px;display:block}
-.box span{color:#aaa;font-size:12px}
-.info{background:#141f1a;margin:15px;padding:18px;border-radius:16px;line-height:1.8;font-size:14px}
-.info h3{color:#00ff88;margin-bottom:8px}
-.warn{background:#2a1a00;border:1px solid #ffaa00;margin:15px;padding:16px;border-radius:16px;font-size:13px;line-height:1.7}
-.warn b{color:#ffaa00}
-footer{text-align:center;color:#666;padding:20px;font-size:12px;line-height:1.7}
-</style>
-</head>
-<body>
-<header><div class="logo">💎 USDT <span>Madagascar</span></div><div class="live">● EN LIGNE</div></header>
-
-<div class="hero"><h1>Convertir <span>USDT</span><br>en Ariary</h1><p>Calculez rapidement. Vérifiez le taux du jour sur WhatsApp avant tout échange.</p></div>
-
-<div class="card">
-<label>Vous envoyez (USDT)</label>
-<input type="number" id="usdt" value="10" oninput="calc()">
-<div class="arrow">↓</div>
-<label>Vous recevez (Ariary)</label>
-<div class="result"><small>Montant estimé</small><b id="result">46.000 Ar</b></div>
-<div class="rate">Taux estimé : 1 USDT = <b style="color:#00ff88">4.600 Ar</b> • Taux du jour à confirmer</div>
+<div onclick="show('retrait',this)"><b>⬆</b>Retrait</div>
+<div onclick="show('marche',this)"><b>📊</b>Marché</div>
+<div onclick="show('menu',this)"><b>☰</b>Menu</div>
 </div>
-
-<a class="btn" href="https://wa.me/261339308145?text=Bonjour, je veux vérifier le taux USDT du jour">📩 Vérifier le taux du jour</a>
-<a class="btn2" href="https://wa.me/261339308145?text=Bonjour, je veux échanger USDT en Ariary">💬 Échanger sur WhatsApp</a>
-
-<div class="grid">
-<div class="box"><b>⚡ Rapide</b><span>Réponse en quelques minutes</span></div>
-<div class="box"><b>🔒 Sécurisé</b><span>Via plateforme vérifiée</span></div>
-<div class="box"><b>📱 MVola</b><span>Orange Money / Airtel</span></div>
-<div class="box"><b>🇲🇬 Madagascar</b><span>Tuléar - Tana - Partout</span></div>
-</div>
-
-<div class="info">
-<h3>📋 Comment ça marche ?</h3>
-1. Calculez votre montant ci-dessus<br>
-2. Cliquez sur WhatsApp pour vérifier le taux réel du jour<br>
-3. On vous explique la procédure sécurisée<br>
-4. Réception en Ariary via Mobile Money
-</div>
-
-<div class="warn">
-<b>⚠️ ATTENTION ANTI-ARNAQUE :</b><br>
-Ne donnez JAMAIS votre CIN, votre code email, ou votre phrase de récupération à un site. Un vrai échange ne vous demande jamais ces infos sur un site web. Utilisez toujours Binance P2P ou une plateforme vérifiée.
-</div>
-
-<footer>USDT Madagascar - Site d'information<br>Taux indicatif uniquement, à confirmer sur WhatsApp<br>© 2026</footer>
 
 <script>
+const TAUX = 4899;
+function show(id, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  if(el){
+    document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));
+    el.classList.add('active');
+  }
+  window.scrollTo(0,0);
+}
+function sel(btn, name){
+  let parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
 function calc(){
-let u = document.getElementById('usdt').value || 0;
-let total = u * 4600;
-document.getElementById('result').innerText = total.toLocaleString('fr-FR') + ' Ar';
+  let u = parseFloat(document.getElementById('calcUsdt').value) || 0;
+  let ar = u * TAUX;
+  document.getElementById('calcAr').innerText = ar.toLocaleString('fr-FR');
+  document.getElementById('soldeUsdt').innerText = u;
+  document.getElementById('soldeAr').innerText = ar.toLocaleString('fr-FR');
+}
+function calcDepot(){
+  let u = parseFloat(document.getElementById('depotUsdt').value) || 0;
+  document.getElementById('depotAr').innerText = (u * TAUX).toLocaleString('fr-FR');
+}
+function calcRetrait(){
+  let ar = parseFloat(document.getElementById('retraitAr').value) || 0;
+  document.getElementById('retraitUsdt').innerText = (ar / TAUX).toFixed(2);
 }
 calc();
 </script>
